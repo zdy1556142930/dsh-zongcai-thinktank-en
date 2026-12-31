@@ -1,0 +1,70 @@
+{
+  "name": "@local/dsh-zongcai-thinktank-en",
+  "version": "0.10.0-rc.8",
+  "private": false,
+  "author": "jasmine",
+  "homepage": "https://github.com/zdy1556142930/dsh-zongcai-thinktank-en#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zdy1556142930/dsh-zongcai-thinktank-en.git"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "multi-agent",
+    "expert-team"
+  ],
+  "type": "module",
+  "description": "Zongcai Thinktank: a multi-model expert-team task system for DeepSeek Harness. One mandatory President and at least three independently configured experts triage, plan, execute, review, adjudicate and deliver evidence-backed work through a controlled DAG, a local capability catalog with approval gates, automatic concurrency, a live mission dashboard and auditable archives.",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "catalog",
+    "cordis.patch.yml",
+    "skills",
+    "locale",
+    "docs",
+    "examples",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "workflow-algorithms.json",
+    "evolution-kit.json",
+    "portable.json",
+    "scripts",
+    "test/validation.test.mjs",
+    "test/coordinator.test.mjs",
+    "test/capabilities.test.mjs",
+    "test/catalog.test.mjs",
+    "test/dashboard.test.mjs",
+    "test/library.test.mjs",
+    "test/evolution.test.mjs",
+    "test/workflow.test.mjs",
+    "test/store-index.test.mjs",
+    "test/ui-mount.test.mjs"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "pack:portable": "node scripts/build-portable.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}

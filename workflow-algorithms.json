@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-28",
+  "title": "Workflow algorithms and download-entry registry",
+  "note": "This file records 12 researched workflow projects: real repositories, licenses, catalog download entries and the corresponding native algorithm ids in this plugin. Before a mission starts, the host automatically acquires the selected free/open-source packages (wheel/skill/source into a mission-isolated environment, with the persistent library preferred). It installs only fixed-commit downloads or binary wheels and never runs unknown build/startup scripts. Unclear licenses, commercial products, oversized repositories (gh-aw is about 4.3 GB) and manual-only items fall back to native implementations and are not downloaded automatically.",
+  "items": [
+    {
+      "n": 1,
+      "title": "EvoAgentX",
+      "repo": "EvoAgentX/EvoAgentX",
+      "url": "https://github.com/EvoAgentX/EvoAgentX",
+      "downloadUrl": "https://github.com/EvoAgentX/EvoAgentX/archive/e3df900662443e94dd92141be5633b040a69a70a.zip",
+      "license": "MIT",
+      "status": "open-source",
+      "catalogId": "evoagentx--evoagentx",
+      "installMode": "python-wheel",
+      "algorithmIds": [
+        "evoagentx-evolve"
+      ],
+      "notes": "Modular generation, execution, evaluation and evolution of multi-agent workflows; MIT, PyPI evoagentx 0.1.4."
+    },
+    {
+      "n": 2,
+      "title": "AFlow",
+      "repo": "FoundationAgents/AFlow",
+      "url": "https://github.com/FoundationAgents/AFlow",
+      "downloadUrl": "https://github.com/FoundationAgents/AFlow/archive/3f457218fc716093fe53f6df8a5d5e6379d66346.zip",
+      "license": "MIT",
+      "status": "open-source",
+      "catalogId": "foundationagents--aflow",
+      "installMode": "source",
+      "algorithmIds": [
+        "aflow-mcts"
+      ],
+      "notes": "Represents workflows as code and discovers them through MCTS/operator search and execution-based evaluation; MIT."
+    },
+    {
+      "n": 3,
+      "title": "TodoEvolve",
+      "repo": "EcthelionLiu/TodoEvolve",
+      "url": "https://github.com/EcthelionLiu/TodoEvolve",
+      "downloadUrl": "https://github.com/EcthelionLiu/TodoEvolve/archive/3a10c43c1eb6c1b73407d251d605e74695f9e302.zip",
+      "license": "No clear license detected (manual verification required)",
+      "status": "reference",
+      "catalogId": "ecthelionliu--todoevolve",
+      "installMode": "reference",
+      "algorithmIds": [
+        "todoevolve-meta-plan"
+      ],
+      "notes": "Task-adaptive meta-planning. No license was found at the repository root; registered as an idea reference only and not downloaded or installed automatically."
+    },
+    {
+      "n": 4,
+      "title": "AgentForge",
+      "repo": "yashmhatre/AgentForge",
+      "url": "https://github.com/yashmhatre/AgentForge",
+      "downloadUrl": "https://github.com/yashmhatre/AgentForge/archive/00e97de9b355877553cd3aa578550423986f56a1.zip",
+      "license": "Apache-2.0",
+      "status": "open-source",
+      "catalogId": "yashmhatre--agentforge",
+      "installMode": "python-wheel",
+      "algorithmIds": [
+        "agentforge-dag-plan"
+      ],
+      "notes": "Several projects share this name: the primary selection is yashmhatre/AgentForge (Apache-2.0, PyPI agentforge-framework 0.2.8); alternatives are Rahul1613/agentforge (MIT, agentforge-lite 0.1.2, strict JSON DAG planning) and the paper implementation raja21068/AutoCodeAI (MIT, Docker-sandboxed multi-agent system)."
+    },
+    {
+      "n": 5,
+      "title": "OctaMind (DAG + topological sort)",
+      "repo": "maluskarhrishikesh-afk/OctaMind",
+      "url": "https://github.com/maluskarhrishikesh-afk/OctaMind",
+      "downloadUrl": "https://github.com/maluskarhrishikesh-afk/OctaMind/archive/27156c88f00ec9775afea1ec0e0aaa376c6d5cc8.zip",
+      "license": "Apache-2.0",
+      "status": "open-source",
+      "catalogId": "maluskarhrishikesh-afk--octamind",
+      "installMode": "source",
+      "algorithmIds": [
+        "dag-toposort"
+      ],
+      "notes": "Organizes agent reasoning with a DAG and topological sort; Apache-2.0. The catalog uses source mode: before the task, the fixed commit is downloaded into a mission-isolated vendor directory; start.exe, Google authentication and install scripts are not executed. The native optimizer still provides topological sorting and transitive reduction."
+    },
+    {
+      "n": 6,
+      "title": "Flash-Searcher",
+      "repo": "OPPO-PersonalAI/Flash-Searcher",
+      "url": "https://github.com/OPPO-PersonalAI/Flash-Searcher",
+      "downloadUrl": "https://github.com/OPPO-PersonalAI/Flash-Searcher/archive/844f51f70dd641647760d90dbb027d0d45c111f0.zip",
+      "license": "Apache-2.0",
+      "status": "open-source",
+      "catalogId": "oppo-personalai--flash-searcher",
+      "installMode": "source",
+      "algorithmIds": [
+        "flash-dag-parallel"
+      ],
+      "notes": "Fast web agent with DAG-parallel execution; Apache-2.0. The catalog downloads a fixed commit for review and does not run it automatically."
+    },
+    {
+      "n": 7,
+      "title": "GitHub Copilot Fusion / HydraFusion",
+      "repo": null,
+      "url": "https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "downloadUrl": null,
+      "license": "proprietary (commercial product)",
+      "status": "commercial-not-open-source",
+      "catalogId": null,
+      "installMode": null,
+      "algorithmIds": [
+        "copilot-fusion-routing"
+      ],
+      "notes": "No free/open-source repository was found; this is GitHub Copilot’s multi-model/workflow/reasoning-effort routing product. The native engine records only the idea in the registry (advisoryOnly), provides no download/install link, and does not claim to call its code."
+    },
+    {
+      "n": 8,
+      "title": "Adaptive Routing（GitHub gh-aw）",
+      "repo": "github/gh-aw",
+      "url": "https://github.com/github/gh-aw",
+      "downloadUrl": "https://github.com/github/gh-aw/archive/8f0fbc047053990b7f9280eb7d9c8a905ccff86b.zip",
+      "license": "MIT",
+      "status": "open-source",
+      "catalogId": "github--agentic-workflows",
+      "installMode": "manual",
+      "algorithmIds": [
+        "gh-aw-adaptive-routing"
+      ],
+      "notes": "Adaptive Routing from GitHub Agentic Workflows; MIT. The repository is about 4.3 GB and is cataloged as manual, so it is not downloaded automatically to avoid wasting disk space and bandwidth; the adaptive-routing idea is implemented natively."
+    },
+    {
+      "n": 9,
+      "title": "DAAO",
+      "repo": "AutoAgents-ai/DAAO",
+      "url": "https://github.com/AutoAgents-ai/DAAO",
+      "downloadUrl": "https://github.com/AutoAgents-ai/DAAO/archive/5e260bb9e0f9af1b196c0ef6611db7b168326b9b.zip",
+      "license": "No clear license detected (manual verification required)",
+      "status": "reference",
+      "catalogId": "autoagents-ai--daao",
+      "installMode": "reference",
+      "algorithmIds": [
+        "daao-difficulty-routing"
+      ],
+      "notes": "Difficulty-Aware Agentic Orchestration. No license was found at the repository root; only the difficulty-aware orchestration idea is referenced, and it is not downloaded or installed automatically."
+    },
+    {
+      "n": 10,
+      "title": "OmniNova",
+      "repo": "Superagentsys/OmniNoval",
+      "url": "https://github.com/Superagentsys/OmniNoval",
+      "downloadUrl": "https://github.com/Superagentsys/OmniNoval/archive/e9d6655d53dbf08b949f4dd79cec82c90ffc7fc9.zip",
+      "license": "No clear license detected (manual verification required)",
+      "status": "reference",
+      "catalogId": "superagentsys--omninoval",
+      "installMode": "reference",
+      "algorithmIds": [
+        "omninova-hierarchical"
+      ],
+      "notes": "Multimodal multi-agent/hierarchical framework. No license was found at the repository root; used as an idea reference only and not downloaded or installed automatically."
+    },
+    {
+      "n": 11,
+      "title": "Orchflows",
+      "repo": "gmh5225/orchflows",
+      "url": "https://github.com/gmh5225/orchflows",
+      "downloadUrl": "https://github.com/gmh5225/orchflows/archive/2c6cb7164ec3f2cc841809c0da4d4990f781371c.zip",
+      "license": "MIT",
+      "status": "open-source",
+      "catalogId": "gmh5225--orchflows",
+      "installMode": "skill",
+      "algorithmIds": [
+        "orchflows-compose"
+      ],
+      "notes": "Composable orchestration skill collection (MIT). The catalog installs core skills such as decomposition, delegation, investigation, integration and checking at a fixed commit into the workspace."
+    },
+    {
+      "n": 12,
+      "title": "rein-orchestrator",
+      "repo": "dklymentiev/rein-orchestrator",
+      "url": "https://github.com/dklymentiev/rein-orchestrator",
+      "downloadUrl": "https://github.com/dklymentiev/rein-orchestrator/archive/5fdcff0254d98fe98d9e6ae6e890ce60dc7658d0.zip",
+      "license": "MIT",
+      "status": "open-source",
+      "catalogId": "dklymentiev--rein-orchestrator",
+      "installMode": "python-wheel",
+      "algorithmIds": [
+        "rein-orchestrator-gates"
+      ],
+      "notes": "Multi-agent workflow orchestrator supporting depends_on, quality gates and max_runs; MIT, PyPI rein-orchestrator 3.5.0."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "_note": "This example uses provider/model IDs that were available on the machine where the example was written. On another computer, call zongcai_en_routes first and replace them with real registered routes. No credentials are included.",
+  "leader": {
+    "id": "leader",
+    "role": "President (technical review and synthesis)",
+    "skills": ["task triage", "task decomposition", "quality review", "fact-checking", "synthesis"],
+    "knowledge": ["software engineering education", "Git fundamentals", "evidence grading and citation practice"],
+    "discipline": "software engineering",
+    "model": { "provider": "deepseek-official", "model": "deepseek-v4-pro", "reasoning_effort": "high" }
+  },
+  "experts": [
+    {
+      "id": "educator",
+      "role": "Technical teaching expert",
+      "skills": ["concept breakdown", "analogy design", "writing for beginners"],
+      "knowledge": ["version-control pedagogy"],
+      "discipline": "computer science education",
+      "tech_stack": ["Git"],
+      "model": { "provider": "deepseek-official", "model": "deepseek-flash" }
+    },
+    {
+      "id": "practitioner",
+      "role": "Hands-on coaching expert",
+      "skills": ["safe exercise design", "command-line teaching", "progressive practice design"],
+      "knowledge": ["Git local commits, branches and undo"],
+      "discipline": "software engineering practice",
+      "tech_stack": ["Git CLI"],
+      "model": { "provider": "deepseek-account", "model": "deepseek-v4-pro" }
+    },
+    {
+      "id": "skeptic",
+      "role": "Fact-checking and risk expert",
+      "skills": ["official-documentation search", "counterexample review", "error prevention"],
+      "knowledge": ["official Git documentation", "citation checking", "common beginner misconceptions"],
+      "discipline": "quality assurance",
+      "model": { "provider": "deepseek-account", "model": "deepseek-flash" }
+    }
+  ]
+}

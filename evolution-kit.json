@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "title": "Self-evolution kit (external adapters + native engine)",
+  "updatedAt": "2026-12-28",
+  "nativeEngine": "lib/evolution.mjs",
+  "description": "Both Zongcai Thinktank and Tezhan Vanguard include a native self-evolution engine. When idle it learns from local mission statistics, performs only low-resource deterministic optimization, and rolls back when a baseline regresses. External repositories are registered here as auditable adapters or capability kits and can be installed on demand through the bundled catalog into workspace skills or task-isolated runtimes. They are not started or kept resident when the plugin activates.",
+  "policy": {
+    "scheduling": "The native engine checks by default 10 minutes after the last mission activity, with no active mission, CPU usage ≤ 20%, and available memory ≥ 20% and ≥ 1024 MB. Timers are unref’d and do not prevent the host from exiting.",
+    "storage": "Experiences, rules, snapshots and backups are stored by default in the plugin directory under evolution/ (override with ZONGCAI_EN_EVOLUTION_DIR or TEZHAN_EN_EVOLUTION_DIR, or the evolutionDir setting). They are not written into the static release ZIP.",
+    "autoUpdate": "Update packages must pass SHA-256, package-name and version checks, then doctor and the full test suite. By default the engine only checks while idle and does not download or overwrite automatically. autoStageUpdates/autoApplyUpdates can be enabled; applying an update requires a DSH restart and the latest backup can be restored.",
+    "safety": "Only mission statistics are recorded, never mission text, keys, attachments or model replies. External repositories are not executed merely because they are registered; unclear or restrictive licenses remain reference-only."
+  },
+  "repos": [
+    {
+      "kitId": "harness-self-evolution",
+      "name": "harness-self-evolution (MoonBit)",
+      "repo": "Across2005/harness-self-evolution",
+      "url": "https://mooncakes.io/docs/Across2005/harness-self-evolution@0.3.8",
+      "license": "MIT",
+      "role": "MOONCAKES_DSH_EVOLUTION_ADAPTER",
+      "catalogId": null,
+      "integration": "reference-only",
+      "notes": "The GitHub repository returns 404; the author publishes a MoonBit-native DSH self-evolution stdio MCP plugin on Mooncakes. It is registered as a reference adapter; the native engine provides equivalent local idle learning. To use the MCP plugin, install it manually according to the official Mooncakes documentation and review it first."
+    },
+    {
+      "kitId": "self-iteration-forge",
+      "name": "Self-Iteration Forge",
+      "repo": "csiroqa/self-iteration-forge",
+      "url": "https://github.com/csiroqa/self-iteration-forge",
+      "license": "MIT",
+      "role": "ITERATION_LOOP_REFERENCE",
+      "catalogId": "csiroqa--self-iteration-forge",
+      "integration": "source-on-demand",
+      "notes": "Source-based self-iteration framework. The catalog downloads a fixed commit into a task-isolated vendor directory for review; it is never executed automatically."
+    },
+    {
+      "kitId": "dsh-self-evolve",
+      "name": "dsh-self-evolve",
+      "repo": "jianghuife/dsh-self-evolve",
+      "url": "https://github.com/jianghuife/dsh-self-evolve",
+      "license": "MIT",
+      "role": "DSH_SELF_EVOLVE_REFERENCE",
+      "catalogId": "jianghuife--dsh-self-evolve",
+      "integration": "source-on-demand",
+      "notes": "Reference DSH self-evolution implementation. Source is downloaded on demand for review; its install/run logic is not executed automatically."
+    },
+    {
+      "kitId": "dsh-evolve",
+      "name": "dsh-evolve",
+      "repo": "william-jin-cmu/dsh-evolve",
+      "url": "https://github.com/william-jin-cmu/dsh-evolve",
+      "license": "No clear license detected (manual verification required)",
+      "role": "DSH_EVOLVE_REFERENCE",
+      "catalogId": "william-jin-cmu--dsh-evolve",
+      "integration": "reference-only",
+      "notes": "No clear license detected. Reference only; not installed or redistributed automatically."
+    },
+    {
+      "kitId": "dsh-double",
+      "name": "dsh-double / dsh-twin-workflow",
+      "repo": "Junkrat9527/dsh-double",
+      "url": "https://github.com/Junkrat9527/dsh-double",
+      "license": "MIT",
+      "role": "SNAPSHOT_BLUEGREEN_ROLLBACK_SKILL",
+      "catalogId": "skill-dsh-double",
+      "integration": "skill-on-demand",
+      "notes": "Snapshot, preflight, and blue/green deployment rollback skills, installed at a fixed commit into the current workspace .dsh/skills."
+    },
+    {
+      "kitId": "a-evolve",
+      "name": "A-Evolve",
+      "repo": "A-EVO-Lab/a-evolve",
+      "url": "https://github.com/A-EVO-Lab/a-evolve",
+      "license": "MIT (PyPI metadata; no LICENSE file found at the GitHub root)",
+      "role": "EVOLUTION_ALGORITHM_LIBRARY",
+      "catalogId": "a-evo-lab--a-evolve",
+      "integration": "python-wheel-on-demand",
+      "notes": "PyPI metadata for a-evolve declares MIT; the catalog installs a binary wheel from a trusted mirror into a task-isolated directory and never builds an sdist."
+    },
+    {
+      "kitId": "agentfactory",
+      "name": "AgentFactory",
+      "repo": "zzatpku/AgentFactory",
+      "url": "https://github.com/zzatpku/AgentFactory",
+      "license": "MIT",
+      "role": "SUBAGENT_FACTORY_SKILLS",
+      "catalogId": "skill-zzatpku-agentfactory",
+      "integration": "skill-on-demand",
+      "notes": "A skill collection that turns successful mission solutions into executable subagent playbooks; installed at a fixed commit into workspace skills."
+    },
+    {
+      "kitId": "gbase",
+      "name": "GBase",
+      "repo": "garyqlin/gbase",
+      "url": "https://github.com/garyqlin/gbase",
+      "license": "MIT",
+      "role": "KNOWLEDGE_BASE_MEMORY",
+      "catalogId": "garyqlin--gbase",
+      "integration": "python-wheel-on-demand",
+      "notes": "PyPI gbase 0.6.1 is MIT; installed on demand in isolation and never written into the global environment."
+    },
+    {
+      "kitId": "quickagents",
+      "name": "QuickAgents",
+      "repo": "Coder-Beam/Quick-Agents-for-Z.AI-GLM",
+      "url": "https://github.com/Coder-Beam/Quick-Agents-for-Z.AI-GLM",
+      "license": "MIT (PyPI metadata; no LICENSE file found at the GitHub root)",
+      "role": "FAST_AGENT_RUNTIME",
+      "catalogId": "coder-beam--quickagents",
+      "integration": "python-wheel-on-demand",
+      "notes": "PyPI quickagents 2.25.7 declares MIT; installed on demand in isolation."
+    },
+    {
+      "kitId": "paperthin",
+      "name": "Paperthin",
+      "repo": "LilMGenius/paperthin",
+      "url": "https://github.com/LilMGenius/paperthin",
+      "license": "MIT",
+      "role": "LOW_LEVEL_AGENTIC_DESIGN_PATTERNS",
+      "catalogId": "skill-lilmgenius-paperthin",
+      "integration": "skill-on-demand",
+      "notes": "Low-level agent design-pattern skill collection, installed at a fixed commit into workspace skills."
+    },
+    {
+      "kitId": "weevolve",
+      "name": "WeEvolve",
+      "repo": "aro-brez/weevolve",
+      "url": "https://github.com/aro-brez/weevolve",
+      "license": "BSL-1.1",
+      "role": "EVOLUTION_FRAMEWORK_REFERENCE",
+      "catalogId": "aro-brez--weevolve",
+      "integration": "reference-only",
+      "notes": "Business Source License 1.1, not OSI open source. Reference only; not installed or redistributed automatically."
+    },
+    {
+      "kitId": "skillopt",
+      "name": "SkillOpt",
+      "repo": "microsoft/SkillOpt",
+      "url": "https://github.com/microsoft/SkillOpt",
+      "license": "MIT",
+      "role": "SKILL_OPTIMIZATION_ENGINE",
+      "catalogId": "microsoft--skillopt",
+      "integration": "python-wheel-on-demand",
+      "notes": "PyPI skillopt 0.2.0 is MIT; installed on demand in isolation for offline skill optimization and verification."
+    },
+    {
+      "kitId": "skillopt-sleep",
+      "name": "SkillOpt-Sleep",
+      "repo": "microsoft/SkillOpt",
+      "url": "https://github.com/microsoft/SkillOpt",
+      "license": "MIT",
+      "role": "NIGHTLY_CONSOLIDATION_REFERENCE",
+      "catalogId": "skill-microsoft-skillopt",
+      "integration": "skill-on-demand",
+      "notes": "The skillopt_sleep subdirectory/skill from the same repository; the catalog can install it at a fixed commit in skill mode as an optional nightly-consolidation reference. The native engine already includes an idle low-resource scheduler."
+    },
+    {
+      "kitId": "self-evolving-workflow",
+      "name": "Self-Evolving Workflow",
+      "repo": "zhao-wuyan/self-evolving-workflow",
+      "url": "https://github.com/zhao-wuyan/self-evolving-workflow",
+      "license": "MIT",
+      "role": "WORKFLOW_EVOLUTION_SKILLS",
+      "catalogId": "skill-zhaowuyan-self-evolving-workflow",
+      "integration": "skill-on-demand",
+      "notes": "Self-evolving workflow skill collection (26 SKILL.md files). Selected skills are installed at a fixed commit into the workspace."
+    },
+    {
+      "kitId": "awesome-agent-evolution",
+      "name": "awesome-agent-evolution",
+      "repo": "EvoMap/awesome-agent-evolution",
+      "url": "https://github.com/EvoMap/awesome-agent-evolution",
+      "license": "自定义开放内容许可（非 SPDX 标准）",
+      "role": "RESOURCE_CATALOG",
+      "catalogId": "evomap--awesome-agent-evolution",
+      "integration": "reference-only",
+      "notes": "A resource list of self-evolution papers and methods; reference only."
+    }
+  ]
+}

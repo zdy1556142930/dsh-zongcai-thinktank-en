@@ -1,0 +1,13 @@
+{
+  "title": "A one-page Git primer for non-technical colleagues",
+  "background": "New members of a software team have no Git background. The team has only one page for an introductory session and wants accurate, short material that can be practiced immediately.",
+  "objective": "Identify the three Git concepts to learn first and design a practice path that cannot damage a real repository.",
+  "deliverables": ["A one-page English primer of roughly 400–700 words"],
+  "acceptance_criteria": [
+    "Each of the three concepts explains the problem it solves",
+    "The primer includes a safe practice path that never touches a real production repository",
+    "At least one key fact is supported by an openable, verifiable official Git documentation source with a concrete URL"
+  ],
+  "constraints": ["Written in plain language for beginners", "One page only; do not turn it into a complete textbook"],
+  "attachments": []
+}
