@@ -6,6 +6,8 @@
 >
 > `git clone https://github.com/zdy1556142930/dsh-zongcai-thinktank-en.git`, or download the portable ZIP and manuals from [Releases](https://github.com/zdy1556142930/dsh-zongcai-thinktank-en/releases). Then install the `zongcai-thinktank-en/` folder via DSH **Plugins → Add plugin → Local directory**. The `v0.10.0-rc.8` release fixes session repair for consecutive zstd frames under Node.js 25.
 
+> **DSH plugin market index:** <https://zdy1556142930.github.io/dsh-zongcai-thinktank-en/index.json> (format 1). In DSH enable **Custom plugin indexes** under **Plugins → Experimental plugins**, then open **Plugins → Discover → Add index source** and add this URL. The listing installs the package from Git commit `9c1dd24`; the same document is mirrored at <https://cdn.jsdelivr.net/gh/zdy1556142930/dsh-zongcai-thinktank-en@gh-pages/index.json>.
+
 > **Experts do the real work. The President directs, reviews, adjudicates and synthesises the final deliverable.**
 
 Zongcai Thinktank turns a user's commission into a controlled, evidence-backed mission. One mandatory President (`leader`) and at least three experts are each bound to a real DSH model route. The session moderator only collects the brief, calls the controlled tools, relays decisions and presents the final files; the President and experts are separate, independently launched role agents.
