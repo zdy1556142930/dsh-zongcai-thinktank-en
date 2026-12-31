@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Zongcai Thinktank Plugin Index",
+    "zh": "总裁智囊团插件索引"
+  },
+  "description": {
+    "en": "DSH plugin index for Zongcai Thinktank (English edition), published by jasmine.",
+    "zh": "由 jasmine 发布的 DeepSeek Harness 总裁智囊团英文版插件索引。"
+  },
+  "metadata": {
+    "categories": {
+      "workflow": {
+        "title": {
+          "en": "Workflow",
+          "zh": "工作流"
+        }
+      }
+    },
+    "labels": {
+      "english": {
+        "title": {
+          "en": "English",
+          "zh": "英文"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "@local/dsh-zongcai-thinktank-en",
+      "title": {
+        "en": "Zongcai Thinktank (English edition)",
+        "zh": "总裁智囊团英文版"
+      },
+      "description": {
+        "en": "An English-edition multi-model expert-team task system for DeepSeek Harness: one mandatory President and at least three independently configured experts triage, plan, execute, review, adjudicate and deliver evidence-backed work through a controlled DAG, a local capability catalog with approval gates, automatic concurrency, a live mission dashboard and auditable archives.",
+        "zh": "面向 DeepSeek Harness 的英文版多模型专家团任务系统：一位必需的总裁与至少三位独立配置的专家，通过受控 DAG、带审批门的本地能力目录、自动并发、实时任务看板与可审计档案完成研判、规划、执行、评审、裁决与交付。"
+      },
+      "icon": "icon.svg",
+      "author": "jasmine",
+      "homepage": "https://github.com/zdy1556142930/dsh-zongcai-thinktank-en#readme",
+      "repository": {
+        "url": "https://github.com/zdy1556142930/dsh-zongcai-thinktank-en"
+      },
+      "metadata": {
+        "category": "workflow",
+        "labels": [
+          "english"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.10.0-rc.8",
+          "publishTimestamp": 1798729150,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zdy1556142930/dsh-zongcai-thinktank-en",
+            "commit": "9c1dd24618eafda335e3c7e27143d4af588c1b3c"
+          }
+        }
+      ]
+    }
+  ]
+}
